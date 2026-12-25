@@ -112,6 +112,8 @@
     const tab = cur.tab, sub = cur.sub, page = $("page-" + tab);
     Object.keys(PAGES).forEach((t) => ($("page-" + t).hidden = t !== tab));
     mark($("tabs"), (a) => a.dataset.tab === tab);
+    /* 頁尾：「在地」頁沒有漲跌，不放紅綠說明與投資警語；概覽兩種資料都有，兩段都放 */
+    document.querySelectorAll("[data-foot]").forEach((p) => (p.hidden = tab !== "overview" && (p.dataset.foot === "local") !== (tab === "local")));
     const bar = page.querySelector(".subtabs");
     if (bar) mark(bar, (a) => a.dataset.sub === sub);
     page.querySelectorAll(".sub-panel").forEach((p) => (p.hidden = p.dataset.sub !== sub));

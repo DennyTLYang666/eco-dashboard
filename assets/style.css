@@ -604,3 +604,13 @@ dialog.dlg { overflow: hidden; }  /* 捲動交給 .dlg-in，不然會出現兩�
 .tabs { overflow-x: auto; scrollbar-width: none; position: relative; } .tabs a { white-space: nowrap; padding-left: 11px; padding-right: 11px; }
 @media (max-width: 860px) { .top-in { flex-wrap: wrap; gap: 4px 10px; } .brand { flex: 1; } .brand .sub { display: none; } .tabs { order: 3; flex: 1 1 100%; margin: 0; } }
 @media (max-width: 640px) { .tabs a { min-height: 44px; display: inline-flex; align-items: center; } .subtabs { scrollbar-width: none; } .subtabs a { min-height: 44px; display: inline-flex; align-items: center; } }
+
+/* 不動產經紀業清單與明細（brokers.js） */
+.br-m { display: none; }
+.br-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 0 0 14px; }
+.br-dl dt { color: var(--muted); font-size: 13px; } .br-dl dd { margin: 0; overflow-wrap: anywhere; }
+.br-subs { list-style: none; margin: 0 0 12px; padding: 0; } .br-subs li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .br-m { display: block; }
+  .br-open, .br-subs .linkish, .br-tel { display: inline-flex; align-items: center; min-height: 44px; }
+}

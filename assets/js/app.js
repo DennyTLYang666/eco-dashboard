@@ -12,14 +12,15 @@
     ["macro", "總經", [["data", "各國數據"], ["cal", "財經日曆"], ["env", "宏觀環境"]]],
     ["funds", "基金", [["cat", "類別行情"], ["common", "分類比較"], ["nanshan", "南山基金"], ["ta", "南山技術指標"], ["tlife", "台壽基金"], ["tta", "台壽技術指標"]]],
     ["news", "新聞", []],
-    ["local", "在地", [["wx", "天氣"], ["re", "不動產"], ["map", "地圖資料"]]],
+    ["estate", "不動產", [["fnp", "國產署標售"], ["br", "經紀業"], ["stat", "經紀業統計"]]],
+    ["local", "在地", [["wx", "天氣"], ["map", "地圖資料"]]],
     ["table", "全部報價", []]
   ];
   const PAGES = {};
   NAV.forEach((p) => (PAGES[p[0]] = p[2].length ? p[2].map((s) => s[0]) : [""]));
   /* 改版前的網址（書籤、資料站 highlights 的連結）→ 新位置 */
   const OLD = { "overview/stocks": "stocks/quote", "overview/fx": "fx/quote", "overview/rates": "rates/quote", "overview/cmd": "cmd/quote", "overview/funds": "funds/cat",
-    "trends": "stocks/charts", "trends/stocks": "stocks/charts", "trends/fx": "fx/charts", "trends/rates": "rates/charts", "trends/risk": "rates/charts", "trends/cmd": "cmd/charts", "trends/macro": "macro/data", "trends/cal": "macro/cal", "cal": "macro/cal" };
+    "trends": "stocks/charts", "trends/stocks": "stocks/charts", "trends/fx": "fx/charts", "trends/rates": "rates/charts", "trends/risk": "rates/charts", "trends/cmd": "cmd/charts", "trends/macro": "macro/data", "trends/cal": "macro/cal", "cal": "macro/cal", "local/re": "estate/fnp" };
   let data = null, genKey = null, cur = { tab: "overview", sub: "" };
 
   async function loadAll() {
@@ -80,6 +81,7 @@
     ECO.bankfx.render(d.bankfx);
     ECO.local.render(d.weather, d.poi, d.meta);
     ECO.realestate.reset();
+    ECO.brokers.reset();
     ECO.renderOverview(d);  // 摘要要用到上面各區塊的資料，放最後
     status();
     apply();
@@ -112,8 +114,8 @@
     const tab = cur.tab, sub = cur.sub, page = $("page-" + tab);
     Object.keys(PAGES).forEach((t) => ($("page-" + t).hidden = t !== tab));
     mark($("tabs"), (a) => a.dataset.tab === tab);
-    /* 頁尾：「在地」頁沒有漲跌，不放紅綠說明與投資警語；概覽兩種資料都有，兩段都放 */
-    document.querySelectorAll("[data-foot]").forEach((p) => (p.hidden = tab !== "overview" && (p.dataset.foot === "local") !== (tab === "local")));
+    /* 頁尾：「不動產」「在地」頁沒有漲跌，不放紅綠說明與投資警語；概覽兩種資料都有，兩段都放 */
+    document.querySelectorAll("[data-foot]").forEach((p) => (p.hidden = tab !== "overview" && (p.dataset.foot === "local") !== (tab === "local" || tab === "estate")));
     const bar = page.querySelector(".subtabs");
     if (bar) mark(bar, (a) => a.dataset.sub === sub);
     page.querySelectorAll(".sub-panel").forEach((p) => (p.hidden = p.dataset.sub !== sub));
@@ -124,7 +126,7 @@
     if (tab === "funds" && sub === "ta") ECO.fundta.show("nanshan");
     if (tab === "funds" && sub === "tta") ECO.fundta.show("tlife");
     if (tab === "stocks" && sub === "ta") ECO.fundta.show("stocks");
-    if (tab === "local" && sub === "re") ECO.realestate.show();
+    if (tab === "estate") (sub === "fnp" ? ECO.realestate : ECO.brokers).show();
     if (tab === "local" && sub === "wx") ECO.local.refresh();
     document.querySelectorAll("[data-days]").forEach((b) => b.classList.toggle("on", +b.dataset.days === ECO.charts.days()));
     requestAnimationFrame(() => ECO.charts.resize());
@@ -191,7 +193,7 @@
     } catch (e) { /* 網路暫時不通就維持現狀 */ }
   }
   setInterval(poll, 5 * 60 * 1000);
-  setInterval(() => { status(); if (data && cur.tab === "local" && cur.sub !== "re") ECO.local.refresh(); }, 60 * 1000);
+  setInterval(() => { status(); if (data && cur.tab === "local") ECO.local.refresh(); }, 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
   boot();

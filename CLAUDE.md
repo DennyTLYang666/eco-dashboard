@@ -6,4 +6,4 @@
 - 資料網址只寫在 `assets/config.js`；要新增標的、事件、分類，去 `economic` 改。
 - 不放客戶資料、不放 token。
 - 原始檔另有一份在 `twlife/code/util/eco-dashboard`，改了兩邊都要同步。
-- 測試：`node --test tests/ta.test.mjs tests/quotes.test.mjs`
+- 測試：`node --test tests/ta.test.mjs tests/quotes.test.mjs tests/brokers.test.mjs`

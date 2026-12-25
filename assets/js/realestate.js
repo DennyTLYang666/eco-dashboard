@@ -1,9 +1,8 @@
-/* 「在地 › 不動產」：國有財產署標售（fnp.json）、桃園市不動產經紀業名冊統計（re_brokers.json）。
-   兩份檔案較大，打開這一頁才載入；都是政府開放資料。 */
+/* 「不動產 › 國產署標售」：國有財產署標售（fnp.json，政府開放資料）。檔案較大，打開這一頁才載入。經紀業在 brokers.js。 */
 window.ECO = window.ECO || {};
 (function () {
   const F = ECO.fmt, esc = F.esc, $ = (id) => document.getElementById(id);
-  const S = { state: "", fnp: null, br: null, flt: { city: "", dist: "", kind: "", q: "" }, limit: 30 };
+  const S = { state: "", fnp: null, flt: { city: "", dist: "", kind: "", q: "" }, limit: 30 };
   const when = (iso) => ECO.news.when(iso);
   const n = (v) => v == null ? "—" : Number(v).toLocaleString("en-US");
   const old = (iso, days) => Date.now() - Date.parse(iso) > days * 864e5 ? ' <span class="badge warn">超過 ' + days + " 天沒更新</span>" : "";
@@ -34,23 +33,10 @@ window.ECO = window.ECO || {};
       '<div id="re-list"></div><p class="note">來源：' + esc(d.source.name) + "（" + esc(d.source.license) + "）。" + esc(d.source.note) + "。</p>";
   }
 
-  /* ---------- 經紀業統計 ---------- */
-  function brBlock() {
-    const d = S.br;
-    if (!d) return "<h2>不動產經紀業</h2><p class=\"mut\">讀不到名冊資料（re_brokers.json），稍後再試。</p>";
-    const br = {}, area = (a) => (/市(.{1,3}?區)/.exec(a || "") || [])[1];
-    (d.branches || []).filter((x) => (x.address || "").includes(d.city)).forEach((x) => { const k = area(x.address); if (k) br[k] = (br[k] || 0) + 1; });
-    const ds = count(d.brokers, (x) => x.district), mx = ds.length ? ds[0][1] : 1;
-    return '<h2>不動產經紀業 <span class="mut sm">' + esc(d.city) + '</span></h2><p class="mut">更新 ' + esc(when(d.updated)) + old(d.updated, 40) + "・業者 " + n(d.counts.brokers) + " 家・分處所 " + n(d.counts.branches) + " 處</p>" +
-      '<div class="two"><div><h3>各區家數</h3><table class="mtable"><thead><tr><th>行政區</th><th class="r">業者</th><th class="r">分處所</th><th class="barc"></th></tr></thead><tbody>' + ds.map((x) => "<tr><td>" + esc(x[0]) + '</td><td class="r">' + x[1] + '</td><td class="r">' + (br[x[0]] || 0) + '</td><td class="barc"><i style="width:' + Math.round(x[1] / mx * 100) + '%"></i></td></tr>').join("") + "</tbody></table></div>" +
-      '<div><h3>品牌家數（前 12）</h3><table class="mtable"><tbody>' + count(d.brokers, (x) => x.brand).slice(0, 12).map((x) => "<tr><td>" + esc(x[0]) + '</td><td class="r">' + x[1] + "</td></tr>").join("") + "</tbody></table></div></div>" +
-      '<p class="note">來源：' + (d.sources || []).map((x) => '<a class="ext" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.name) + "</a>").join("、") + "（" + esc(d.license) + "）。品牌由名稱判斷，沒有標示的不列入。</p>";
-  }
-
   function draw() {
-    const box = $("local-re");
+    const box = $("estate-fnp");
     if (S.state !== "ok") { box.innerHTML = '<section class="block"><p class="mut">載入中…</p></section>'; return; }
-    box.innerHTML = '<section class="block">' + fnpBlock() + '</section><section class="block">' + brBlock() + "</section>";
+    box.innerHTML = '<section class="block">' + fnpBlock() + "</section>";
     if (S.fnp) fnpRows();
   }
 
@@ -69,8 +55,7 @@ window.ECO = window.ECO || {};
       if (S.state) return;
       S.state = "run";
       draw();
-      const opt = (x) => ECO.load("data/site/" + x + ".json").catch(() => null);
-      [S.fnp, S.br] = await Promise.all([opt("fnp"), opt("re_brokers")]);
+      S.fnp = await ECO.load("data/site/fnp.json").catch(() => null);
       S.state = "ok";
       draw();
     }

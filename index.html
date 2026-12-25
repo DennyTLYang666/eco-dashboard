@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>市場觀察｜股市・外匯・黃金・利率一頁看懂</title>
+<meta name="description" content="自動更新的市場概覽：全球股市、外匯與黃金 XAUUSD、利率、商品、總經與基金。">
+    <link rel="icon" href="./favicon.ico" />
+<script>
+  try { var t = localStorage.getItem("eco.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <h1>市場觀察</h1>
+      <p class="sub">股市・外匯・利率・總經</p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="主要頁面"></nav>
+    <div class="tools">
+      <button id="theme" class="icon" type="button" aria-label="切換深色／淺色">◐</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="status" class="status" role="status" aria-live="polite">載入中…</div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div id="fatal" class="fatal" hidden></div>
+
+  <!-- 頁籤與小分頁由 app.js 的 NAV 產生；data-quotes 的內容由 quotes.js 產生 -->
+  <section id="page-overview" class="page">
+    <div id="ov-top" class="ovtop"></div>
+    <div id="ov-cards" class="ovgrid"></div>
+    <div class="two">
+      <section class="block"><h2>接下來的大事 <a class="ext more" href="#macro/cal">完整日曆 ›</a></h2><div id="ov-events"></div></section>
+      <section class="block" id="news-block" hidden><h2>重點新聞 <a class="ext more" href="#news">全部新聞 ›</a></h2><div id="ov-news"></div></section>
+    </div>
+  </section>
+
+  <section id="page-stocks" class="page" hidden>
+    <div class="sub-panel" data-sub="quote" data-quotes="stocks/quote"></div>
+    <div class="sub-panel" data-sub="chips"><div id="chips-wrap"></div></div>
+    <div class="sub-panel" data-sub="charts" data-charts="stocks"></div>
+    <div class="sub-panel" data-sub="ta"><div id="stock-ta" class="ta-box"></div></div>
+  </section>
+
+  <section id="page-fx" class="page" hidden>
+    <div class="sub-panel" data-sub="quote" data-quotes="fx/quote"></div>
+    <div class="sub-panel" data-sub="twd"><div id="bankfx-wrap" hidden></div><div data-quotes="fx/twd"></div></div>
+    <div class="sub-panel" data-sub="crypto" data-quotes="fx/crypto"></div>
+    <div class="sub-panel" data-sub="charts" data-charts="fx"></div>
+  </section>
+
+  <section id="page-rates" class="page" hidden>
+    <div class="sub-panel" data-sub="quote"><div data-quotes="rates/quote"></div><div id="fed-rates"></div></div>
+    <div class="sub-panel" data-sub="risk" data-quotes="rates/risk"></div>
+    <div class="sub-panel" data-sub="charts" data-charts="rates,risk"></div>
+  </section>
+
+  <section id="page-cmd" class="page" hidden>
+    <div class="sub-panel" data-sub="quote"><p class="note">黃金、白銀在<a class="ext" href="#fx/quote">外匯 › XAUUSD・貨幣對</a>。</p><div data-quotes="cmd/quote"></div></div>
+    <div class="sub-panel" data-sub="charts" data-charts="cmd"></div>
+  </section>
+
+  <section id="page-macro" class="page" hidden>
+    <div class="sub-panel" data-sub="data"><div data-quotes="macro/data"></div>
+      <section class="block" id="macro-block" hidden><h2>總經數據（依國家）</h2><div id="macro" class="macro"></div></section></div>
+    <div class="sub-panel" data-sub="cal">
+      <section class="block" id="cal-block" hidden><h2>財經日曆 <span class="mut sm">接下來要公布的財經事件，可依國家、分類篩選</span></h2><div id="cal"></div></section></div>
+    <div class="sub-panel" data-sub="env"><section class="block" id="lights-block" hidden><h2>宏觀環境</h2><div id="lights"></div></section></div>
+  </section>
+
+  <section id="page-funds" class="page" hidden>
+    <div id="funds-empty" class="block" hidden></div>
+    <div class="sub-panel" data-sub="cat" data-quotes="funds/cat"></div>
+    <div class="sub-panel" data-sub="common"><div id="fund-common"></div></div>
+    <div class="sub-panel" data-sub="nanshan"><div id="fund-nanshan"></div></div>
+    <div class="sub-panel" data-sub="ta"><div id="fund-ta" class="ta-box"></div></div>
+    <div class="sub-panel" data-sub="tlife"><div id="fund-tlife"></div></div>
+    <div class="sub-panel" data-sub="tta"><div id="fund-tta" class="ta-box"></div></div>
+  </section>
+
+  <section id="page-news" class="page" hidden><section id="newspage"></section></section>
+
+  <section id="page-local" class="page" hidden>
+    <div class="sub-panel" data-sub="wx"><section class="block" id="local-wx"></section></div>
+    <div class="sub-panel" data-sub="re"><div id="local-re"></div></div>
+    <div class="sub-panel" data-sub="map"><section class="block" id="local-map"></section></div>
+  </section>
+
+  <section id="page-table" class="page" hidden><section class="block" id="ov-table"></section></section>
+</main>
+
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-in">
+    <header><h3 id="dlg-title"></h3><button type="button" class="icon" id="dlg-x" aria-label="關閉">✕</button></header>
+    <div id="dlg-body"></div>
+  </div>
+</dialog>
+
+<footer class="foot wrap">
+  <p>紅色代表上漲、綠色代表下跌（台灣慣例）。資料來自 Yahoo Finance、gold-api.com（貴金屬現貨）、FRED、證交所、期交所、玉山銀行、Kalshi、國發會、Forex Factory、Google 新聞、台灣人壽與南山人壽官網基金資訊；「在地」頁的標售與經紀業來自政府開放資料、天氣來自 Open-Meteo（CC BY 4.0，數值模式預報）、地圖機能 © OpenStreetMap contributors（ODbL），由程式自動整理，報價可能有延遲，也可能偶有缺漏。</p>
+  <p>本頁是市場資訊整理，不是投資建議，也不保證準確或完整；氣氛標籤與環境燈號為規則式計算，不是預測。</p>
+</footer>
+
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/js/loader.js"></script>
+<script src="assets/js/fmt.js"></script>
+<script src="assets/js/news.js"></script>
+<script src="assets/js/quotes.js"></script>
+<script src="assets/js/overview.js"></script>
+<script src="assets/js/chips.js"></script>
+<script src="assets/js/bankfx.js"></script>
+<script src="assets/js/table.js"></script>
+<script src="assets/js/newsfeed.js"></script>
+<script src="assets/js/rates.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/calendar.js"></script>
+<script src="assets/js/trends.js"></script>
+<script src="assets/js/funds.js"></script>
+<script src="assets/js/ta.js"></script>
+<script src="assets/js/fundta.js"></script>
+<script src="assets/js/local.js"></script>
+<script src="assets/js/realestate.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

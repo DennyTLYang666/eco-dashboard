@@ -1,0 +1,44 @@
+name: Deploy eco-dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'favicon.ico'
+      - 'assets/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-eco-dashboard.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-eco-dashboard
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # 只上傳網頁要用的檔案；少了 assets 會變成空白頁，所以先檢查
+      - name: 組出網站
+        run: |
+          mkdir -p _site
+          cp -r index.html favicon.ico assets _site/
+          for f in $(grep -oE '(src|href)="(\./)?(assets/[^"]+|favicon\.ico)"' _site/index.html | sed -E 's/^[a-z]+="(\.\/)?//; s/"$//'); do
+            [ -s "_site/$f" ] || { echo "::error::index.html 用到的 $f 不在 repo 裡"; exit 1; }
+          done
+
+      - name: Deploy eco-dashboard
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

@@ -348,14 +348,14 @@ button:disabled { opacity: .4; cursor: default; }
 @media (max-width: 640px) { .otable th, .otable td { padding: 7px 6px; } }
 
 /* ===== 新聞頁 ===== */
-:root { --tg-fx: #2a7de1; --tg-mkt: #c0392b; --tg-ins: #1f9d7a; --tg-bank: #8e6bd8; --tg-re: #d9822b; --tg-sports: #d6489a; --tg-macro: #5d6b7b; }
+:root { --tg-fx: #2a7de1; --tg-mkt: #c0392b; --tg-ins: #1f9d7a; --tg-bank: #8e6bd8; --tg-re: #d9822b; --tg-sports: #d6489a; --tg-macro: #5d6b7b; --tg-world: #b4541a; }
 .ntag { --tc: var(--muted); display: inline-block; border: 1px solid color-mix(in srgb, var(--tc) 35%, transparent); background: color-mix(in srgb, var(--tc) 11%, transparent); color: var(--tc);
   border-radius: 999px; padding: 0 8px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.7; cursor: pointer; }
 span.ntag { cursor: default; }
 .ntag i { font-style: normal; opacity: .75; margin-left: 2px; font-variant-numeric: tabular-nums; }
 .ntag.on { background: var(--tc); color: #fff; border-color: var(--tc); }
 .tg-fx { --tc: var(--tg-fx); } .tg-mkt { --tc: var(--tg-mkt); } .tg-ins { --tc: var(--tg-ins); } .tg-bank { --tc: var(--tg-bank); }
-.tg-re { --tc: var(--tg-re); } .tg-sports { --tc: var(--tg-sports); } .tg-macro { --tc: var(--tg-macro); }
+.tg-re { --tc: var(--tg-re); } .tg-sports { --tc: var(--tg-sports); } .tg-macro { --tc: var(--tg-macro); } .tg-world { --tc: var(--tg-world); }
 .nf-chips button[data-chip="*"] { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.8; cursor: pointer; }
 .nf-chips button[data-chip="*"].on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .nf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 8px; } .nf-head h2 { margin: 0; }
@@ -614,3 +614,21 @@ dialog.dlg { overflow: hidden; }  /* 捲動交給 .dlg-in，不然會出現兩�
   .br-m { display: block; }
   .br-open, .br-subs .linkish, .br-tel { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* 重大事件與事後影響（新聞 › 重大事件） */
+.im-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; align-items: start; }
+.im-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; scroll-margin-top: 120px; } .im-main h3 { font-size: 14px; margin: 14px 0 6px; }
+.im-list { display: flex; flex-direction: column; gap: 4px; }
+.im-list button { text-align: left; border: 1px solid transparent; border-left: 3px solid var(--line); background: transparent; color: var(--ink); padding: 6px 10px; border-radius: 0 8px 8px 0; min-height: 44px; cursor: pointer; }
+.im-list button.on { background: var(--card); border-color: var(--line); border-left-color: var(--accent); }
+.im-list small { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; } .im-list b { font-size: 13.5px; line-height: 1.4; }
+.im-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 6px; font-size: 13px; }
+.im-tl, .im-say { margin: 6px 0; padding-left: 18px; } .im-tl li, .im-say li { margin: 3px 0; } .im-tl b { margin-right: 8px; font-variant-numeric: tabular-nums; }
+.im-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; } .im-t small { font-size: 11px; font-weight: 400; }
+.im-big { background: var(--warn-bg); font-weight: 700; } .im-key { padding: 0 5px; border-radius: 4px; } .im-warn .linkish { font-size: inherit; }
+@media (max-width: 860px) {
+  .im-grid { grid-template-columns: minmax(0, 1fr); }
+  .im-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .im-list button { flex: none; width: 168px; border: 1px solid var(--line); border-radius: 8px; }
+}
+@media (max-width: 640px) { .im-t th, .im-t td { padding: 7px 5px; font-size: 13px; } .im-t th { font-size: 11.5px; } .im-t td.nm { white-space: normal; min-width: 84px; position: sticky; left: 0; background: var(--card); } }

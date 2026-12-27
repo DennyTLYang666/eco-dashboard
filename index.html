@@ -39,7 +39,7 @@
     <div id="ov-cards" class="ovgrid"></div>
     <div class="two">
       <section class="block"><h2>接下來的大事 <a class="ext more" href="#macro/cal">完整日曆 ›</a></h2><div id="ov-events"></div></section>
-      <section class="block" id="news-block" hidden><h2>重點新聞 <a class="ext more" href="#news">全部新聞 ›</a></h2><div id="ov-news"></div></section>
+      <section class="block" id="news-block" hidden><h2>重點新聞 <a class="ext more" href="#news">全部新聞 ›</a></h2><div id="ov-impact"></div><div id="ov-news"></div></section>
     </div>
   </section>
 
@@ -86,7 +86,10 @@
     <div class="sub-panel" data-sub="tta"><div id="fund-tta" class="ta-box"></div></div>
   </section>
 
-  <section id="page-news" class="page" hidden><section id="newspage"></section></section>
+  <section id="page-news" class="page" hidden>
+    <div class="sub-panel" data-sub="feed"><section id="newspage"></section></div>
+    <div class="sub-panel" data-sub="impact"><div id="impactpage"></div></div>
+  </section>
 
   <section id="page-estate" class="page" hidden>
     <div class="sub-panel" data-sub="fnp"><div id="estate-fnp"></div></div>
@@ -126,6 +129,7 @@
 <script src="assets/js/bankfx.js"></script>
 <script src="assets/js/table.js"></script>
 <script src="assets/js/newsfeed.js"></script>
+<script src="assets/js/impact.js"></script>
 <script src="assets/js/rates.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/calendar.js"></script>

@@ -11,7 +11,7 @@
     ["cmd", "商品", [["quote", "行情"], ["charts", "走勢圖"]]],
     ["macro", "總經", [["data", "各國數據"], ["cal", "財經日曆"], ["env", "宏觀環境"]]],
     ["funds", "基金", [["cat", "類別行情"], ["common", "分類比較"], ["nanshan", "南山基金"], ["ta", "南山技術指標"], ["tlife", "台壽基金"], ["tta", "台壽技術指標"]]],
-    ["news", "新聞", []],
+    ["news", "新聞", [["feed", "最新新聞"], ["impact", "重大事件"]]],
     ["estate", "不動產", [["fnp", "國產署標售"], ["br", "經紀業"], ["stat", "經紀業統計"]]],
     ["local", "在地", [["wx", "天氣"], ["map", "地圖資料"]]],
     ["table", "全部報價", []]
@@ -29,7 +29,7 @@
     NAMES.forEach((n, i) => (d[n] = parts[i]));
     /* 新聞與基金是選配：抓不到就當作沒有，不影響其他頁 */
     const opt = (n) => ECO.load("data/site/" + n + ".json").catch(() => null);
-    const more = await Promise.all([opt("news"), opt("funds"), opt("newsfeed"), opt("rates"), opt("chips"), opt("outlook"), opt("bankfx"), opt("weather"), opt("poi/index")]);
+    const more = await Promise.all([opt("news"), opt("funds"), opt("newsfeed"), opt("rates"), opt("chips"), opt("outlook"), opt("bankfx"), opt("weather"), opt("poi/index"), opt("impact")]);
     d.news = more[0];
     d.funds = more[1];
     d.newsfeed = more[2];
@@ -39,6 +39,7 @@
     d.bankfx = more[6];
     d.weather = more[7];
     d.poi = more[8];
+    d.impact = more[9];
     return d;
   }
 
@@ -76,6 +77,7 @@
     ECO.funds.render(d.funds);
     ECO.fundta.reset(d.funds);
     ECO.newsfeed.render(d.newsfeed);
+    ECO.impact.render(d.impact);
     ECO.rates.render(d.rates);
     ECO.chips.render(d.chips, d.outlook);
     ECO.bankfx.render(d.bankfx);
@@ -128,6 +130,7 @@
     if (tab === "stocks" && sub === "ta") ECO.fundta.show("stocks");
     if (tab === "estate") (sub === "fnp" ? ECO.realestate : ECO.brokers).show();
     if (tab === "local" && sub === "wx") ECO.local.refresh();
+    if (tab === "news" && sub === "impact") ECO.impact.aim();
     document.querySelectorAll("[data-days]").forEach((b) => b.classList.toggle("on", +b.dataset.days === ECO.charts.days()));
     requestAnimationFrame(() => ECO.charts.resize());
   }

@@ -68,7 +68,12 @@ window.ECO = window.ECO || {};
   /* 每一類最近 3 天裡報導最多的幾則，保證每類都看得到新的 */
   function lately(items, k) {
     const top = items.reduce((m, x) => (x.d > m ? x.d : m), ""), lim = Date.parse(top) - 3 * 864e5;
-    return items.filter((x) => Date.parse(x.d) >= lim).sort(byHot).slice(0, k).sort(byNew);
+    const out = [], pairs = (t) => { const s = new Set(); for (let i = 0; i < t.length - 1; i++) if (/^[一-鿿]{2}$/.test(t.slice(i, i + 2))) s.add(t.slice(i, i + 2)); return s; };
+    items.filter((x) => Date.parse(x.d) >= lim).sort(byHot).forEach((x) => {  // 講同一件事的（4 個以上相同的兩字詞）總覽只放一則，點「看全部」都看得到
+      const p = pairs(x.t);
+      if (out.length < k && !out.some((o) => [...o.p].filter((w) => p.has(w)).length >= 4)) out.push({ x: x, p: p });
+    });
+    return out.map((o) => o.x).sort(byNew);
   }
   function byDay(items, old) {
     const g = {};
@@ -97,14 +102,14 @@ window.ECO = window.ECO || {};
     const g = B.bt.groups.filter((x) => !S.type || x.type === S.type), base = {};
     B.bt.base.forEach((r) => (base[r.id] = r.h));
     const cell = (c, b, k) => '<td class="r">' + (c ? val(c.med, k) + '<small class="mut">（' + c.up + "%）</small>" + (b ? '<small class="mut im-base">平常 ' + (k === "rate" ? F.sign(b.med, 2, "") : F.sign(b.med, 1, "%")) + "（" + b.up + "%）</small>" : "") : val(null)) + "</td>";
-    const tables = g.map((x) => "<h3>" + esc(typeName(x.type)) + ' <span class="mut sm">' + x.days + " 個大新聞日</span></h3>" + table(B.bt.horizons.map((n) => (n ? hname(n) : "當天")), x.rows.map((r) => {
+    const tables = g.map((x) => "<h3>" + esc(typeName(x.type)) + ' <span class="mut sm">' + x.days + " 個大新聞日</span></h3>" + table(B.bt.horizons.map((n) => (n ? "再過 " + hname(n).replace("第 ", "") : "首日")), x.rows.map((r) => {
       const s = name(r.id);
       return '<tr><td class="nm">' + nm(s) + "</td>" + r.h.map((c, i) => cell(c, (base[r.id] || [])[i], s.kind)).join("") + "</tr>";
     })).replace("im-t", "im-t im-bt")).join("");
     const ms = B.idx.months, m = S.month, doc = S.months[m], list = doc ? doc.filter((x) => !S.type || x.ty === S.type) : null;
     return '<section class="block"><h2>大新聞之後，市場怎麼走 <span class="mut sm">' + esc(B.bt.from || "") + " 起，" + B.bt.items + " 件新聞</span></h2>" +
       (tables || '<p class="mut">這一類還沒有足夠的大新聞日。</p>') +
-      '<p class="note">大字＝變化的中位數，括號＝上漲比例；「平常」＝同期間任何一天起算的結果，兩者差不多就表示新聞沒有明顯影響。' + esc(B.bt.note) + "</p>" +
+      '<p class="note">首日＝新聞出來後第一個交易日（和前一個收盤比）；後面幾欄從首日收盤起算。大字＝變化的中位數，括號＝上漲比例；「平常」＝同期間任何一天起算的結果，兩者差不多就表示新聞沒有明顯影響。' + esc(B.bt.note) + "</p>" +
       '<p><a href="' + esc(ECO.dataUrl("data/site/major/backtest.csv")) + '" download>下載逐則明細（CSV，可用 Excel 開）</a></p></section>' +
       '<section class="block"><h2>舊新聞</h2><div class="tchips im-ms" role="group" aria-label="月份">' + ms.map((x) => '<button type="button" data-mon="' + esc(x.m) + '"' + (x.m === m ? ' class="on"' : "") + ">" + esc(x.m) + " " + (S.type ? x.ty[S.type] || 0 : x.n) + "</button>").join("") + "</div>" +
       (list ? (list.length ? byDay(list, true) : '<p class="mut">這個月沒有這一類的新聞。</p>') : '<p class="mut">' + (S.monMsg || "選一個月份看當月的重大新聞。") + "</p>") + "</section>";

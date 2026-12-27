@@ -616,6 +616,9 @@ dialog.dlg { overflow: hidden; }  /* 捲動交給 .dlg-in，不然會出現兩�
 }
 
 /* 重大事件與事後影響（新聞 › 重大事件） */
+.im-seg { margin: 0 0 10px; } .im-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; } .im-body h3 { font-size: 14px; margin: 14px 0 4px; }
+.im-mv { font-size: 12.5px; } .im-more { margin-top: 6px; min-height: 32px; } .im-base { display: block; } .im-ms { max-height: 132px; overflow-y: auto; }
+@media (max-width: 640px) { .im-seg { display: flex; } .im-seg button { flex: 1; padding: 5px 4px; min-height: 44px; white-space: nowrap; } .im-more { min-height: 44px; } #impactpage .tchips button { min-height: 44px; } .im-bt { min-width: 640px; } .im-ms { max-height: none; } }
 .im-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; align-items: start; }
 .im-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; scroll-margin-top: 120px; } .im-main h3 { font-size: 14px; margin: 14px 0 6px; }
 .im-list { display: flex; flex-direction: column; gap: 4px; }

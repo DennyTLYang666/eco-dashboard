@@ -29,7 +29,7 @@
     NAMES.forEach((n, i) => (d[n] = parts[i]));
     /* 新聞與基金是選配：抓不到就當作沒有，不影響其他頁 */
     const opt = (n) => ECO.load("data/site/" + n + ".json").catch(() => null);
-    const more = await Promise.all([opt("news"), opt("funds"), opt("newsfeed"), opt("rates"), opt("chips"), opt("outlook"), opt("bankfx"), opt("weather"), opt("poi/index"), opt("impact")]);
+    const more = await Promise.all([opt("news"), opt("funds"), opt("newsfeed"), opt("rates"), opt("chips"), opt("outlook"), opt("bankfx"), opt("weather"), opt("poi/index"), opt("impact"), opt("major")]);
     d.news = more[0];
     d.funds = more[1];
     d.newsfeed = more[2];
@@ -40,6 +40,7 @@
     d.weather = more[7];
     d.poi = more[8];
     d.impact = more[9];
+    d.major = more[10];
     return d;
   }
 
@@ -77,7 +78,7 @@
     ECO.funds.render(d.funds);
     ECO.fundta.reset(d.funds);
     ECO.newsfeed.render(d.newsfeed);
-    ECO.impact.render(d.impact);
+    ECO.impact.render(d.impact, d.major);
     ECO.rates.render(d.rates);
     ECO.chips.render(d.chips, d.outlook);
     ECO.bankfx.render(d.bankfx);
